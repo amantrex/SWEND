@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f0f2f5;
+      --surface-color: #FFFFFF;
+      --primary-color: #0a2d40;
+      --primary-accent: #5b7104;
+      --text-primary: #1A1A1A;
+      --text-secondary: #6A737D;
+      --border-color: #E1E4E8;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --skeleton-color: #E1E4E8;
+    }
+
+    html, body { 
+      margin: 0; 
+      padding: 0; 
+      font-family: 'Inter', sans-serif; 
+      background-color: var(--bg-color); 
+      color: var(--text-primary); 
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .app-container { 
+      padding: 24px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 4px 0;
+      color: var(--primary-color);
+    }
+
+    .header p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tab-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      border: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border-radius: 10px;
+      transition: all 0.2s ease-in-out;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .tab-button .icon {
+        width: 16px;
+        height: 16px;
+    }
+
+    .tab-button:hover {
+      background-color: #F9FAFB;
+      border-color: #C8CED3;
+      transform: translateY(-1px);
+    }
+
+    .tab-button.active {
+      background-color: var(--primary-color);
+      color: white;
+      border-color: var(--primary-color);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    
+    .tab-button.active .icon {
+        stroke: white;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeIn 0.4s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background-color: var(--surface-color);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px 0;
+      color: var(--primary-color);
+    }
+
+    p { 
+      font-size:13px; 
+      color: var(--text-secondary); 
+      margin: 0 0 20px 0;
+      line-height: 1.5;
+    }
+
+    .input-group { margin-bottom: 16px; }
+    label { 
+      display: block; 
+      font-size: 13px; 
+      font-weight: 500; 
+      margin-bottom: 6px; 
+      color: var(--text-primary);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      box-sizing: border-box;
+      background-color: #F9FAFB;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus { 
+      border-color: var(--primary-accent); 
+      outline: none; 
+      background-color: white;
+      box-shadow: 0 0 0 3px rgba(91, 113, 4, 0.2);
+    }
+
+    button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      font-family: 'Inter', sans-serif; 
+      font-weight: 600; 
+      font-size: 14px;
+      border-radius: 8px; 
+      cursor: pointer; 
+      padding: 12px 16px;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    
+    button:active {
+        transform: scale(0.98);
+        box-shadow: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary-accent);
+      color: white;
+      box-shadow: var(--shadow-sm);
+      border-color: var(--primary-accent);
+    }
+    .btn-primary:hover { 
+      background-color: #495A03;
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .btn-primary .icon { stroke: white; }
+
+    .btn-secondary {
+      background-color: var(--surface-color);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-secondary:hover { 
+      background-color: #F9FAFB;
+      border-color: #C8CED3;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-secondary .icon { stroke: var(--text-secondary); }
+
+    .button-group { display: flex; flex-direction: column; gap: 12px; }
+
+    #preflight-checks { 
+      list-style-type: none; 
+      padding: 0; 
+      margin: 20px 0 0 0; 
+      font-size: 13px; 
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .skeleton {
+      background-color: var(--skeleton-color);
+      border-radius: 4px;
+      animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .skeleton-text { width: 100%; height: 40px; }
+
+    #preflight-checks li { 
+      display: flex;
+      align-items: center;
+      padding: 10px 12px;
+      background-color: #F9FAFB; 
+      border-radius: 8px; 
+      border: 1px solid var(--border-color);
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    #preflight-checks li .icon { 
+      margin-right: 10px;
+      min-width: 18px;
+      height: 18px;
+    }
+    #preflight-checks li.success { border-left: 4px solid #28a745; }
+    #preflight-checks li.error { border-left: 4px solid #dc3545; }
+    #preflight-checks li.info { border-left: 4px solid #17a2b8; }
+
+    #status { margin-top: 20px; font-size: 13px; min-height: 18px; color: var(--text-secondary); text-align: center; transition: all 0.3s ease; }
+
+    #preview-modal-backdrop { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(10, 37, 64, 0.6); z-index: 100; backdrop-filter: blur(4px); animation: fadeIn 0.3s; }
+    #preview-modal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; max-width: 640px; height: 85%; background-color: var(--bg-color); border-radius: 16px; box-shadow: var(--shadow-lg); z-index: 101; display: flex; flex-direction: column; animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    @keyframes slideIn { from { opacity: 0; transform: translate(-50%, -48%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+    
+    .modal-header { padding: 16px 24px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background-color: white; border-top-left-radius: 16px; border-top-right-radius: 16px; }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--primary-color); }
+    .modal-header button { padding: 4px; border: none; background: none; font-size: 24px; cursor: pointer; color: var(--text-secondary); box-shadow: none; line-height: 1; transition: transform 0.2s ease; }
+    .modal-header button:hover { transform: scale(1.1); color: var(--primary-color); }
+    
+    .modal-body { padding: 24px; flex-grow: 1; overflow-y: auto; }
+    #preview-subject { font-weight: 600; margin-bottom: 16px; display: block; color: var(--text-primary); font-size: 16px; }
+    #preview-iframe { width: 100%; height: 100%; border: 1px solid var(--border-color); border-radius: 8px; background-color: white; }
+
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <div class="header">
+      <h1>SWAP Send</h1>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-button active" onclick="openTab(event, 'campaign')">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        <span>Campaign</span>
+      </button>
+      <button class="tab-button" onclick="openTab(event, 'validate')">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        <span>Validate</span>
+      </button>
+      <button class="tab-button" onclick="openTab(event, 'settings')">
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <span>Settings</span>
+      </button>
+    </div>
+
+    <div id="campaign" class="tab-content active">
+      <div class="card">
+        <h2>Campaign Control</h2>
+        <div class="button-group">
+          <button id="send-emails-btn" class="btn-primary">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            <span>Start Sending</span>
+          </button>
+          <button id="reset-daily-process-btn" class="btn-secondary">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>Reset Process</span>
+          </button>
+          <button id="view-unsubscribes-btn" class="btn-secondary">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+            <span>View Unsubscribes</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="validate" class="tab-content">
+      <div class="card">
+        <h2>Sheet & Email Validation</h2>
+        <p>Check your sheet and preview the email before sending</p>
+        <div class="button-group">
+            <button id="validate-sheet-btn" class="btn-primary">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Validate Sheet</span>
+            </button>
+            <button id="preview-email-btn" class="btn-secondary">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <span>Preview Email</span>
+            </button>
+            <button id="send-test-email-btn" class="btn-secondary">
+                <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span>Send Test Email</span>
+            </button>
+        </div>
+        <ul id="preflight-checks"></ul>
+      </div>
+    </div>
+
+    <div id="settings" class="tab-content">
+      <div class="card">
+        <h2>Configuration</h2>
+        <p>Adjust the batch size and sending speed for your campaign</p>
+        <div class="input-group">
+          <label for="batch-size-input">Batch Size (1-100)</label>
+          <input id="batch-size-input" type="number" value="50" min="1" max="100">
+        </div>
+        <div class="input-group">
+          <label for="sending-speed-select">Sending Speed</label>
+          <select id="sending-speed-select">
+            <option value="1">Fast (1 min delay)</option>
+            <option value="5" selected>Normal (5 min delay)</option>
+            <option value="10">Slow (10 min delay)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="status"></div>
+  </div>
+
+  <div id="preview-modal-backdrop" style="display: none;"></div>
+  <div id="preview-modal" style="display: none;">
+    <div class="modal-header">
+      <h3>Email Preview</h3>
+      <button id="close-preview-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <strong>Subject:</strong> <span id="preview-subject"></span>
+      <hr style="border:0; border-top: 1px solid var(--border-color); margin: 12px 0;">
+      <iframe id="preview-iframe"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const sendEmailsBtn = document.getElementById("send-emails-btn");
+    const validateSheetBtn = document.getElementById("validate-sheet-btn");
+    const preflightChecksList = document.getElementById("preflight-checks");
+    const batchSizeInput = document.getElementById("batch-size-input");
+    const sendingSpeedSelect = document.getElementById("sending-speed-select");
+    const sendTestEmailBtn = document.getElementById("send-test-email-btn");
+    const resetDailyProcessBtn = document.getElementById("reset-daily-process-btn");
+    const viewUnsubscribesBtn = document.getElementById("view-unsubscribes-btn");
+    const status = document.getElementById("status");
+    const previewBtn = document.getElementById("preview-email-btn");
+    const previewModal = document.getElementById("preview-modal");
+    const previewBackdrop = document.getElementById("preview-modal-backdrop");
+    const closePreviewBtn = document.getElementById("close-preview-btn");
+    const previewSubject = document.getElementById("preview-subject");
+    const previewIframe = document.getElementById("preview-iframe");
+
+    document.addEventListener("DOMContentLoaded", function() {
+      // No need to do anything here anymore
+    });
+
+    function openTab(evt, tabName) {
+      let i, tabcontent, tablinks;
+      tabcontent = document.getElementsByClassName("tab-content");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+        tabcontent[i].style.display = "none";
+      }
+      tablinks = document.getElementsByClassName("tab-button");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].className = tablinks[i].className.replace(" active", "");
+      }
+      document.getElementById(tabName).style.display = "block";
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.className += " active";
+    }
+
+    function setButtonsDisabled(disabled) {
+      const buttons = [sendEmailsBtn, validateSheetBtn, sendTestEmailBtn, resetDailyProcessBtn, viewUnsubscribesBtn, previewBtn];
+      buttons.forEach(btn => {
+        btn.disabled = disabled;
+        if(disabled) btn.classList.add('loading');
+        else btn.classList.remove('loading');
+      });
+      batchSizeInput.disabled = disabled;
+      sendingSpeedSelect.disabled = disabled;
+    }
+
+    function showSkeletonLoader() {
+        preflightChecksList.innerHTML = '';
+        for (let i = 0; i < 3; i++) {
+            const li = document.createElement('li');
+            const div = document.createElement('div');
+            div.className = 'skeleton skeleton-text';
+            li.appendChild(div);
+            preflightChecksList.appendChild(li);
+        }
+    }
+
+    function handleSuccess(message) {
+      setButtonsDisabled(false);
+      status.textContent = message;
+      status.style.color = '#28a745';
+      setTimeout(() => { if (status.textContent === message) status.textContent = ''; }, 5000);
+    }
+
+    function handleError(error) {
+      setButtonsDisabled(false);
+      status.textContent = "Error: " + error.message;
+      status.style.color = '#dc3545';
+    }
+
+    function showPreviewModal(subject, body) {
+      previewSubject.textContent = subject;
+      previewIframe.srcdoc = body;
+      previewModal.style.display = 'flex';
+      previewBackdrop.style.display = 'block';
+    }
+
+    function hidePreviewModal() {
+      previewModal.style.display = 'none';
+      previewBackdrop.style.display = 'none';
+      previewIframe.srcdoc = '';
+    }
+
+    previewBtn.addEventListener("click", function() {
+      setButtonsDisabled(true);
+      status.textContent = "Generating preview...";
+      google.script.run
+        .withSuccessHandler(function(preview) {
+          setButtonsDisabled(false);
+          status.textContent = '';
+          if (preview.error) {
+            handleError({ message: preview.error });
+          } else {
+            showPreviewModal(preview.subject, preview.body);
+          }
+        })
+        .withFailureHandler(handleError)
+        .getPreviewEmail();
+    });
+
+    closePreviewBtn.addEventListener("click", hidePreviewModal);
+    previewBackdrop.addEventListener("click", hidePreviewModal);
+
+    validateSheetBtn.addEventListener("click", function() {
+      setButtonsDisabled(true);
+      showSkeletonLoader();
+      status.textContent = "Validating sheet...";
+      google.script.run
+        .withSuccessHandler(function(result) {
+          preflightChecksList.innerHTML = ''; // Clear skeleton
+          status.textContent = '';
+          result.checks.forEach(function(check) {
+            const li = document.createElement('li');
+            li.className = check.status;
+            const icon = document.createElement('span');
+            icon.className = 'icon';
+            li.appendChild(icon);
+            const text = document.createElement('span');
+            text.textContent = check.message;
+            li.appendChild(text);
+            preflightChecksList.appendChild(li);
+          });
+          setButtonsDisabled(false);
+        })
+        .withFailureHandler(handleError)
+        .runPreFlightCheck();
+    });
+
+    sendEmailsBtn.addEventListener("click", function() {
+      const batchSize = parseInt(batchSizeInput.value, 10);
+      const delayInMinutes = parseInt(sendingSpeedSelect.value, 10);
+      if (isNaN(batchSize) || batchSize < 1) { status.textContent = "Please enter a valid batch size."; return; }
+      setButtonsDisabled(true);
+      status.textContent = "Starting campaign...";
+      google.script.run
+        .withSuccessHandler(() => handleSuccess("Campaign started! Batches will be sent according to your settings."))
+        .withFailureHandler(handleError)
+        .startCampaign(batchSize, delayInMinutes);
+    });
+
+    sendTestEmailBtn.addEventListener("click", function() {
+      setButtonsDisabled(true);
+      status.textContent = "Sending test email...";
+      google.script.run
+        .withSuccessHandler(() => handleSuccess("Test email sent successfully!"))
+        .withFailureHandler(handleError)
+        .sendTestEmail();
+    });
+
+    resetDailyProcessBtn.addEventListener("click", function() {
+      setButtonsDisabled(true);
+      status.textContent = "Resetting daily process...";
+      google.script.run
+        .withSuccessHandler(() => { 
+            handleSuccess("Daily process has been reset.");
+            preflightChecksList.innerHTML = '';
+        })
+        .withFailureHandler(handleError)
+        .resetDailyProcess();
+    });
+
+    viewUnsubscribesBtn.addEventListener("click", function() {
+      setButtonsDisabled(true);
+      status.textContent = "Opening Unsubscribe sheet...";
+      google.script.run
+        .withSuccessHandler(() => {
+          setButtonsDisabled(false);
+          handleSuccess("Unsubscribe sheet is now active.");
+        })
+        .withFailureHandler(handleError)
+        .showUnsubscribeSheet();
+    });
+
+    // Set initial tab state
+    openTab({currentTarget: document.querySelector('.tab-button.active')}, 'campaign');
+  </script>
+</body>
+</html>
